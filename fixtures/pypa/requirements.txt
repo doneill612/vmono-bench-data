@@ -1,0 +1,9 @@
+# What the libraries' tests need, at releases current in October 2025. Installed
+# without dependencies: pytest's own dependency on packaging is met by the
+# workspace's packaging.
+iniconfig==2.1.0
+pluggy==1.6.0
+pygments==2.19.2
+pytest==8.4.2
+pretend==1.0.9
+tomli-w==1.2.0

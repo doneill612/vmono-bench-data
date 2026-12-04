@@ -1,0 +1,3 @@
+- packaging uses a src layout (src/packaging); pyproject-metadata's package is at the top of its repo (pyproject_metadata).
+- Python here imports both libraries straight from the workspace, so pyproject-metadata, and pytest itself, always run against the workspace's packaging.
+- Both libraries run their tests with `python -m pytest` from the top of the repo, with warnings turned into errors.

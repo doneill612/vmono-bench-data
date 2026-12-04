@@ -1,0 +1,45 @@
+# Python packaging libraries, at their commits just before PEP 794 support was
+# added. The two libraries are active; the PEPs and two PyPA projects that
+# depend on packaging at runtime (pip vendors it instead, so it is left out)
+# are read-only references, pinned to their last commit before
+# 2025-10-14T16:50Z, the first of the upstream pull requests.
+#
+# Licenses: packaging Apache-2.0 OR BSD-2-Clause; pyproject-metadata MIT;
+# peps public domain or CC0-1.0-Universal; build MIT; wheel MIT.
+
+[[repos]]
+name = "packaging"
+mode = "active"
+role = "Core utilities for Python packaging standards: versions, specifiers, markers, tags and core metadata."
+git = "https://github.com/pypa/packaging"
+rev = "25b1f44e0e9e1a7ccce330c457ba64a74f973836"
+import_path = "src"
+
+[[repos]]
+name = "pyproject-metadata"
+mode = "active"
+role = "Turns the [project] table of pyproject.toml into core metadata for build back-ends. Built on packaging."
+git = "https://github.com/pypa/pyproject-metadata"
+rev = "17a364bdf916f4615ca5d213908d08925787e9d2"
+import_path = "."
+
+[[repos]]
+name = "peps"
+mode = "reference"
+role = "The Python Enhancement Proposals, where packaging standards are specified."
+git = "https://github.com/python/peps"
+rev = "c918dd08f5c2df8fc0cde36f86267bbbff45e082"
+
+[[repos]]
+name = "build"
+mode = "reference"
+role = "A build front-end that uses packaging."
+git = "https://github.com/pypa/build"
+rev = "a25e35b5470fdb3c722c06dc04113d850d93e748"
+
+[[repos]]
+name = "wheel"
+mode = "reference"
+role = "The wheel format's reference tool, which uses packaging."
+git = "https://github.com/pypa/wheel"
+rev = "be9f45b4ee1210b2a815d2eefea56b71efd99d63"
