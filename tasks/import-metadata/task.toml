@@ -1,0 +1,24 @@
+# PEP 794 (Import Name Metadata) across packaging and pyproject-metadata, as
+# upstream did it in pypa/packaging#948 and pypa/pyproject-metadata#260
+# (October 2025). Both merged before current models' training cutoffs.
+fixture = "pypa"
+family = "cross-repo"
+session = "import-metadata"
+agent_timeout_sec = 1800
+verifier_timeout_sec = 300
+
+[upstream.packaging]
+gold = "c26fcb887670e5ceae9fbf7d3947cacdb7afadab"
+tests = ["tests/test_metadata.py", "tests/metadata/everything.metadata"]
+run = "python -m pytest tests/test_metadata.py"
+
+# The deselected cases match the exact wording of validation errors, which
+# neither PEP 794 nor the instruction fixes, so no solution could be expected to
+# match them. The cases left check what the PEP specifies: reading the new keys,
+# metadata version 2.5 and writing Import-Name, empty or not.
+[upstream.pyproject-metadata]
+gold = "c067e81a6eec8e2d02ca2741681fd061c2cbd39f"
+tests = ["tests/test_standard_metadata.py", "tests/packages/metadata-2.5"]
+# The ids of these cases are the only ones holding "Setting", "Matching" or
+# "Multiple"; a filter on them catches each case under every fixture parameter.
+run = 'python -m pytest tests/test_standard_metadata.py -k "not Setting and not Matching and not Multiple"'
